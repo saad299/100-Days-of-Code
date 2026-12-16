@@ -6,14 +6,15 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import useAuth from "@/hooks/useAuth";
 import { getProjects } from "@/services/projects";
+import DeveloperStats from "@/components/landing/DeveloperStats";
+import PopularTechStacks from "@/components/landing/PopularTechStacks";
+import Benefits from "@/components/landing/Benefits";
 
 export default function LandingPage() {
   const { user } = useAuth();
   const router = useRouter();
   const [recentProjects, setRecentProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [imageError, setImageError] = useState(false);
-  const heroImage = "/project_detail.png";
 
   useEffect(() => {
     if (user) {
@@ -39,20 +40,54 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="bg-white border-b border-gray-200">
-        <div className="max-w-5xl mx-auto px-4 py-12 md:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            <div className="text-left">
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-gray-900 mb-4 sm:mb-5 leading-tight">
-                Find developers to build
-                <br className="hidden md:block" /> with you
+      <section className="relative z-10 bg-white border-b border-gray-200 min-h-screen flex flex-col justify-center">
+        <div className="max-w-7xl mx-auto px-4 py-6 md:py-8">
+          {/* Badge */}
+          <div className="-mt-12 mb-2">
+            <span className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-medium">
+              🚀 Now in Beta
+            </span>
+          </div>
+
+          {/* Trusted by logos row */}
+          <div className="mb-24">
+            <p className="text-xs text-gray-400 uppercase tracking-wider mb-1 font-medium">Trusted by developers building with</p>
+            <div className="flex flex-wrap gap-6 items-center opacity-60">
+              <span className="text-gray-600 font-display font-semibold text-lg">React</span>
+              <span className="text-gray-600 font-display font-semibold text-lg">Next.js</span>
+              <span className="text-gray-600 font-display font-semibold text-lg">Node.js</span>
+              <span className="text-gray-600 font-display font-semibold text-lg">Python</span>
+              <span className="text-gray-600 font-display font-semibold text-lg">TypeScript</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-4 lg:gap-16 items-center">
+            {/* Text Content */}
+            <div className="max-w-2xl lg:pr-8">
+              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-gray-900 mb-4 sm:mb-5 leading-tight">
+                Find developers to build with you
               </h1>
 
-              <p className="font-body text-base sm:text-lg text-gray-500 max-w-2xl mb-6 sm:mb-8 leading-relaxed">
+              <p className="font-body text-base sm:text-lg text-gray-500 mb-4 sm:mb-5 leading-relaxed">
                 DevCollab connects developers who have project ideas with developers
-                who want to contribute. Post your project, find collaborators, and
-                build something together.
+                who want to contribute.
               </p>
+
+              {/* Bullet points */}
+              <ul className="space-y-2 mb-6 sm:mb-8">
+                <li className="flex items-start gap-3">
+                  <span className="text-blue-500 mt-1">✓</span>
+                  <span className="font-body text-base text-gray-600">Find collaborators for your projects</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-blue-500 mt-1">✓</span>
+                  <span className="font-body text-base text-gray-600">Build with developers who share your vision</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-blue-500 mt-1">✓</span>
+                  <span className="font-body text-base text-gray-600">Track progress in one place</span>
+                </li>
+              </ul>
 
               <div className="flex flex-col sm:flex-row items-start gap-3">
                 {user ? (
@@ -87,26 +122,33 @@ export default function LandingPage() {
                   </>
                 )}
               </div>
-            </div>
 
-            <div className="relative h-64 md:h-80 lg:h-96">
-              {heroImage && !imageError ? (
-                <Image
-                  src={heroImage}
-                  alt="DevCollab project card preview"
-                  fill
-                  className="rounded-2xl shadow-lg object-cover"
-                  onError={() => setImageError(true)}
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-gray-100 rounded-2xl border-2 border-dashed border-gray-300">
-                  <p className="text-gray-400 text-sm">Image failed to load</p>
-                </div>
-              )}
+              {/* Social proof below CTAs */}
+              <div className="mt-4 flex items-center gap-6 text-sm text-gray-400">
+                <span>• No credit card required</span>
+                <span>• Setup in 2 minutes</span>
+              </div>
             </div>
           </div>
         </div>
+
+        {/* Hero image */}
+        <div className="px-4 mt-10 lg:mt-0 lg:px-0 lg:absolute lg:right-0 lg:bottom-0 lg:w-[52vw] lg:translate-y-[30%] h-[90vh]">
+          <Image
+            src="/project_detail.png"
+            alt="DevCollab project card preview"
+            width={1516}
+            height={879}
+            sizes="(min-width: 1024px) 52vw, 100vw"
+            priority
+            unoptimized
+            className="w-full h-auto rounded-2xl lg:rounded-r-none shadow-2xl shadow-cyan-400/30"
+          />
+        </div>
       </section>
+
+      {/* Developer Stats */}
+      <DeveloperStats />
 
       {/* How It Works */}
       <section className="max-w-5xl mx-auto px-4 py-12 md:py-16">
@@ -180,8 +222,8 @@ export default function LandingPage() {
                         {project.description}
                       </p>
                       <div className="flex flex-wrap gap-2">
-                        {Array.isArray(project.tech_stack) ? (
-                          project.tech_stack.slice(0, 3).map((tech) => (
+                        {Array.isArray(project.tech_stack_list) ? (
+                          project.tech_stack_list.slice(0, 3).map((tech) => (
                             <span key={tech} className="text-xs bg-blue-100 text-blue-900 px-3 py-1.5 rounded-full font-medium">
                               {tech}
                             </span>
@@ -211,6 +253,12 @@ export default function LandingPage() {
           </div>
         </section>
       )}
+
+      {/* Popular Tech Stacks */}
+      <PopularTechStacks />
+
+      {/* Benefits */}
+      <Benefits />
 
       {/* CTA Section */}
       <section className="bg-white border-t border-gray-200">
