@@ -110,14 +110,14 @@ def job_list(request):
             | Q(tech_stack__icontains=keyword)
         ).distinct()
 
-        if location:
-            jobs = jobs.filter(icontains=location)
+    if location:
+        jobs = jobs.filter(location__icontains=location)
 
-        if job_type:
-            jobs = jobs.filter(job_type=job_type)
+    if job_type:
+        jobs = jobs.filter(job_type=job_type)
 
-        if experience_level:
-            jobs = jobs.filter(experience_level=experience_level)
+    if experience_level:
+        jobs = jobs.filter(experience_level=experience_level)
 
     context = {
         "jobs": jobs,
@@ -169,7 +169,7 @@ def job_detail(request, id):
 def apply_job(request, id):
     job = get_object_or_404(Job, id=id, is_active=True)
 
-    if Application.objects.filter(job=job, candidate=request.user).exists():
+    if Job_Application.objects.filter(job=job, user=request.user).exists():
         return redirect("job_detail", id=id)
 
     if request.method == "POST":
@@ -178,7 +178,7 @@ def apply_job(request, id):
             try:
                 application = form.save(commit=False)
                 application.job = job
-                application.candidate = request.user
+                application.user = request.user
                 application.save()
                 return redirect("job_detail", id=id)
             except IntegrityError:
